@@ -978,7 +978,8 @@ input, textarea { font: inherit; color: inherit; }
 .ai-shimmer { display: grid; grid-template-columns: 1fr 50px; gap: 12px; padding: 7px 0; }
 .ai-shimmer i { height: 12px; border-radius: 3px; background: linear-gradient(90deg, #e8f0ff, #f3e9ff, #e8f0ff); background-size: 200% 100%; animation: shim 1.2s linear infinite; }
 @keyframes shim { to { background-position: -200% 0; } }
-.ai-post { width: 100%; height: 36px; margin-top: 10px; border-radius: 8px; background: var(--c-pill); font-size: 13.5px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+/* Post now 的外观来自 .cfm-cta-full（CuratedForMe.css），这里只管与上方列表的间距 */
+.ai-post { margin-top: 10px; }
 .ts-user { display: flex; align-items: center; gap: 10px; padding: 9px 16px; }
 .ts-follow { background: var(--c-primary); color: #fff; border-radius: 4px; padding: 6px 16px; font-size: 13.5px; font-weight: 600; }
 .ts-follow.on { background: var(--c-pill); color: var(--c-text); }
@@ -1294,7 +1295,7 @@ html:has(.stage-root.embed), html:has(.stage-root.embed) body { background: tran
 .ai-row span:last-child { font-size: 13px; gap: 10px; }
 .ai-x { gap: 8px; padding: 4px 0 10px; margin-right: -20px; }
 .ai-x .ci-ct em { left: 6px; bottom: 6px; font-size: 12px; }
-.ai-post { height: 34px; border-radius: 10px; margin-top: 12px; font-size: 14px; }
+.ai-post { margin-top: 12px; }
 
 /* =====================================================================
    实机像素度量对齐（美国 2026-11-22 真机录屏，iPhone 16 Pro，402pt 宽；
@@ -1459,7 +1460,7 @@ html:has(.stage-root.embed), html:has(.stage-root.embed) body { background: tran
 .rc-b { font-size: 16px; line-height: 19px; margin-top: 2px; }
 .rc-d { font-size: 14px; margin-top: 4px; }
 
-/* 搜索结果（0301）：五个 Tab 铺满一行、下划线整格；AI 卡更疏，Post now 是全圆角 */
+/* 搜索结果（0301）：五个 Tab 铺满一行、下划线整格；AI 卡更疏（Post now 已改为 Start creating 同款，见 .cfm-cta-full） */
 .ts-tabs { padding: 0 16px; }
 .ts-tabs button { flex: 1 1 auto; padding: 12px 0; text-align: center; line-height: 18px; color: var(--c-text-2b); }
 .ts-tabs .tt-line { left: 0; right: 0; }
@@ -1471,7 +1472,7 @@ html:has(.stage-root.embed), html:has(.stage-root.embed) body { background: tran
 .ai-mv b { font-size: 22px; }
 .ai-posting { font-size: 16px; margin: 20px 0 9px; padding-top: 18px; }
 .ai-row { padding: 0; height: 38px; align-items: center; font-size: 14.5px; }
-.ai-post { height: 33px; border-radius: 17px; margin-top: 14px; font-size: 15px; }
+.ai-post { margin-top: 14px; }
 
 /* 奖励数据分析（0053）：Total 等是直角小圆角方块；标题 17 粗体 */
 .ra-pills .pill { height: 32px; border-radius: 4px; font-size: 14px; padding: 0 12px; background: #ececec; color: var(--c-text-2b); }
