@@ -178,7 +178,7 @@ export function TopicSearchScreen({ params = {} }) {
                   </div>
                 ))}
                 {/* 2026-11-28：与 Curated for you 的 Start creating 同款（.cfm-cta-full：白底 + 0.5px #dcdce0 描边，无图标）；同样打开媒体选择器 */}
-                <button type="button" className="cfm-cta-full cfm-press ai-post" data-act="ai-post-now" onClick={() => useApp.getState().openModal('picker', { mode: 'upload' })}>Post now</button>
+                <button type="button" className="cfm-cta-full cfm-press ai-post" data-act="ai-post-now" onClick={() => useApp.getState().openModal('picker', { mode: 'upload' })}>Start creating</button>
               </ModuleC>
               </div>
             )}
