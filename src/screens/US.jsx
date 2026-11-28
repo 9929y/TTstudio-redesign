@@ -13,7 +13,7 @@ import { VideoStage } from './VideoAnalysis.jsx';
 import { CommentTopicsCard } from '../insight/CommentTopicsCard.jsx';
 import { Illo, illoBg } from '../ui/illo.jsx';
 import { ModuleD } from '../insight/ModuleD.jsx';
-import { buildModuleD, otherPostTopics, rewardsSplit, sincePostedWindow } from '../insight/build.js';
+import { buildModuleD, otherPostTopics, rewardsSplit, sincePostedWindow, creatorMilestones } from '../insight/build.js';
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -228,18 +228,19 @@ export function CiOptionSheet({ title, options, value, onPick }) {
 }
 
 // ---------- 创作者成长时间线（usrec 0:27、2:08–2:11） ----------
+// Milestones come from each creator's own stats (build.js creatorMilestones): only follower milestones they have
+// reached, post counts and average views that fit the account, title words from their own hashtags.
 function milestones(item) {
-  const r = rng(hash(item.creator));
-  return [
-    { d: '5/20', y: '2026', t: 'Reached 1M followers', n: 1176, avg: '112K', words: ['basketball fyp', 'sports football'], v: [17.9e6, 6.8e6, 3.7e6] },
-    { d: '2/16', y: '2024', t: 'Reached 500K followers', n: 1806, avg: '160K', words: ['nfl sports', 'football nfl'], v: [13.4e6, 7.7e6, 7.7e6] },
-    { d: '9/20', y: '2022', t: 'Reached 100K followers', n: 1525, avg: '81K', words: ['nfl football', 'school football'], v: [4.4e6, 2.2e6, 1.9e6] },
-  ].map((m) => ({ ...m, v: m.v.map((x) => Math.round(x * (0.6 + r() * 0.8))) }));
+  const list = creatorMilestones(item);
+  const out = list.map((m) => ({ ...m, avg: fmt(m.avg) }));
+  out.start = list.start;
+  return out;
 }
 export function MilestoneTimeline({ item, start = true }) {
+  const ms = milestones(item);
   return (
     <div className="ms-line">
-      {milestones(item).map((m, i) => (
+      {ms.map((m, i) => (
         <div key={i} className="ms-item">
           <div className="ms-date"><b>{m.d}</b><span>{m.y}</span></div>
           <div className="ms-body">
@@ -249,7 +250,7 @@ export function MilestoneTimeline({ item, start = true }) {
           </div>
         </div>
       ))}
-      {start && <div className="ms-item"><div className="ms-date"><b>3/22</b><span>2020</span></div><div className="ms-body"><div className="ms-t">Started posting on TikTok</div></div></div>}
+      {start && ms.start && <div className="ms-item"><div className="ms-date"><b>{ms.start.d}</b><span>{ms.start.y}</span></div><div className="ms-body"><div className="ms-t">Started posting on TikTok</div></div></div>}
     </div>
   );
 }
@@ -400,7 +401,7 @@ export function RewardsAnalyticsUSScreen() {
                 <button className="ra-range" data-act="ra-range" onClick={() => openSheet('ciOption', { title: 'Date range', options: [{ key: '7', label: 'Last 7 days' }, { key: '28', label: 'Last 28 days' }, { key: '60', label: 'Last 60 days' }], value: range, onPick: setRange })}>Last {range} days <I.down size={14} /></button></div>
               <TrendChart data={data} hatchLast={false} animKey={src + range} fmtValue={(v) => v.toFixed(1)} />
               <div className="ra-src"><div className="sec-title">Reward sources</div>
-                {[['Creator Rewards Program', crp], ['LIVE Gifts', gifts]].map(([n, v]) => (
+                {[['Creator Rewards Program', crp], ['Video Gifts', gifts]].map(([n, v]) => (
                   <div key={n} className="bar-row"><div className="bar-top"><span>{n} <small>{total ? Math.round((v / total) * 100) : 0}%</small></span><span className="bar-v">{fmtMoney(v)}</span></div><div className="bar-track"><div className="bar-fill" style={{ width: `${total ? (v / total) * 100 : 0}%` }} /></div></div>
                 ))}
               </div>

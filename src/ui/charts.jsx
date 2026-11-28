@@ -37,6 +37,8 @@ export function TrendChart({ data, height = 150, hatchLast = true, fmtValue = fm
     setHover(i);
   };
   const ticks = [1, 2 / 3, 1 / 3].map((f) => min + (max - min) * f);
+  // When the range is narrow (e.g. 10.88K–10.92K followers), compact labels repeat ("10.9K" ×3); fall back to full numbers.
+  const tickLabels = (() => { const c = ticks.map((t) => fmtValue(t)); return new Set(c).size === c.length ? c : ticks.map((t) => Math.round(t).toLocaleString('en-US')); })();
   const hx = hover != null ? pts[hover][0] : 0;
   return (
     <div className="trend" data-act="chart-drag">
@@ -55,7 +57,7 @@ export function TrendChart({ data, height = 150, hatchLast = true, fmtValue = fm
         {ticks.map((t, i) => (
           <g key={i}>
             <line x1="0" x2={iw} y1={PT + ih - ((t - min) / (max - min || 1)) * ih} y2={PT + ih - ((t - min) / (max - min || 1)) * ih} stroke="#e6e6e8" strokeDasharray="3 3" />
-            <text x={W - 2} y={PT + ih - ((t - min) / (max - min || 1)) * ih + 4} textAnchor="end" className="ax">{fmtValue(t)}</text>
+            <text x={W - 2} y={PT + ih - ((t - min) / (max - min || 1)) * ih + 4} textAnchor="end" className="ax">{tickLabels[i]}</text>
           </g>
         ))}
         <line x1="0" x2={iw} y1={PT + ih} y2={PT + ih} stroke="#e6e6e8" />

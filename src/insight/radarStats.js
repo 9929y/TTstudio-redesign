@@ -66,7 +66,7 @@ function compareTile(key, label, own, base, baseText, unit, missing) {
 
 // Rewards = gifts + Creator Rewards (only posts of 60 s or longer earn Creator Rewards; build.js rewardsSplit, the same
 // split the Rewards analytics page and Creator Assistant show). The account radar is always the last 7 days, the window
-// rewardsSplit(7) sums. Gifts is everything that is not Creator Rewards; seed.js models it as LIVE Gifts, the name the
+// rewardsSplit(7) sums. Gifts is everything that is not Creator Rewards; seed.js models it as Video Gifts (no LIVE in this period), the name the
 // Rewards analytics page uses. The split is only shown when it adds up to the radar's own Rewards number; the row is each
 // part's share of that total (the two shares add up to 100%).
 export function rewardsBreakdown(area) {
