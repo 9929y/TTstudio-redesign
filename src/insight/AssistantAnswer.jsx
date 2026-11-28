@@ -9,6 +9,8 @@ import { POSTS, POST_BY_ID } from '../data/seed.js';
 import { videoAnswer, summaryAnswer } from './build.js';
 import { ModuleA } from './ModuleA.jsx';
 import { ASSISTANT_DEMO } from './demo/assistant.js';
+import { CreateLogo } from './CuratedForMe.jsx';
+import './CuratedForMe.css';
 import './assistant.css';
 
 const Q_ICONS = {
@@ -61,7 +63,7 @@ function Thumb({ item }) {
 }
 function StartCreating({ label }) {
   const switchTab = useApp((s) => s.switchTab);
-  return <button type="button" className="cax-cta cax-press" data-act="assistant-start-creating" onClick={() => switchTab('create')}>{label}</button>;
+  return <button type="button" className="cax-cta cfm-cta-full cax-press" data-act="assistant-start-creating" onClick={() => switchTab('create')}><CreateLogo />{label}</button>;
 }
 
 // Overview Key metrics: selectable tiles + the 7-day trend (same maths as the dc file / ui/charts.jsx TrendChart)
