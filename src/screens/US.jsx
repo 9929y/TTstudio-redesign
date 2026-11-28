@@ -401,7 +401,7 @@ export function RewardsAnalyticsUSScreen() {
                 <button className="ra-range" data-act="ra-range" onClick={() => openSheet('ciOption', { title: 'Date range', options: [{ key: '7', label: 'Last 7 days' }, { key: '28', label: 'Last 28 days' }, { key: '60', label: 'Last 60 days' }], value: range, onPick: setRange })}>Last {range} days <I.down size={14} /></button></div>
               <TrendChart data={data} hatchLast={false} animKey={src + range} fmtValue={(v) => v.toFixed(1)} />
               <div className="ra-src"><div className="sec-title">Reward sources</div>
-                {[['Creator Rewards Program', crp], ['LIVE Gifts', gifts]].map(([n, v]) => (
+                {[['Creator Rewards Program', crp], ['Video Gifts', gifts]].map(([n, v]) => (
                   <div key={n} className="bar-row"><div className="bar-top"><span>{n} <small>{total ? Math.round((v / total) * 100) : 0}%</small></span><span className="bar-v">{fmtMoney(v)}</span></div><div className="bar-track"><div className="bar-fill" style={{ width: `${total ? (v / total) * 100 : 0}%` }} /></div></div>
                 ))}
               </div>

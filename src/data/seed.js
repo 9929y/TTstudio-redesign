@@ -252,7 +252,7 @@ function buildDaily() {
     viewers[i] = Math.round(views[i] * 0.8);
     newViewers[i] = Math.round(viewers[i] * (0.88 + R2() * 0.06));
     likes[i] = Math.round(likes[i]); comments[i] = Math.round(comments[i]); shares[i] = Math.round(shares[i]);
-    rewards[i] += 0.14 + 0.06 * Math.sin(i * 1.7); // LIVE Gifts 等小额来源（周报里的收益来源拆分）
+    rewards[i] += 0.14 + 0.06 * Math.sin(i * 1.7); // Video Gifts 等小额来源（周报里的收益来源拆分）
     rewards[i] = Math.round(rewards[i] * 100) / 100;
     const net = Math.round(views[i] * 0.0031 - (2 + R2() * 4));
     followersNet[i] = net; total += net; followersTotal[i] = total;

@@ -101,8 +101,8 @@ function answerPlus(q, ctx) {
   if (/rewards (are )?worked out|on track for creator rewards/i.test(q)) {
     const { total, crp, gifts } = rewardsSplit(7);
     const followers = DAILY.followersTotal[E], v30 = sumDays(DAILY.views, E - 29, E);
-    const head = /on track/i.test(q) ? `Yes. You have ${fmtFull(followers)} followers and ${fmtFull(v30)} video views in the last 30 days, so you meet all three requirements.` : 'Estimated rewards come from your posts over 1 minute in the Creator Rewards Program, plus LIVE Gifts.';
-    return { text: `${head}\n\n1. This week: ${fmtMoney(total)}, ${by.rewards.delta < 0 ? 'down' : 'up'} ${Math.abs(by.rewards.deltaPct * 100).toFixed(1)}%\n2. ${fmtMoney(crp)} from Creator Rewards Program posts, ${fmtMoney(gifts)} from LIVE Gifts\n3. Only posts longer than 1 minute earn Creator Rewards`, cards: [{ label: 'View rewards analytics', go: ['route', 'rewardsAnalyticsUS'] }] };
+    const head = /on track/i.test(q) ? `Yes. You have ${fmtFull(followers)} followers and ${fmtFull(v30)} video views in the last 30 days, so you meet all three requirements.` : 'Estimated rewards come from your posts over 1 minute in the Creator Rewards Program, plus Video Gifts from viewers.';
+    return { text: `${head}\n\n1. This week: ${fmtMoney(total)}, ${by.rewards.delta < 0 ? 'down' : 'up'} ${Math.abs(by.rewards.deltaPct * 100).toFixed(1)}%\n2. ${fmtMoney(crp)} from Creator Rewards Program posts, ${fmtMoney(gifts)} from Video Gifts\n3. Only posts longer than 1 minute earn Creator Rewards`, cards: [{ label: 'View rewards analytics', go: ['route', 'rewardsAnalyticsUS'] }] };
   }
   if (/new viewers/i.test(q)) {
     const rows = topPosts('newViewers', { key: '7' }, 3);
