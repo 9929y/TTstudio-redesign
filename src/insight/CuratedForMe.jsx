@@ -10,6 +10,11 @@ import { buildCurated } from './build.js';
 // 来源短句里的数字由数据现算（7.3K、5.1K / 3.5K、1.7× 等），文案结构沿用画板
 const CURATED = buildCurated(CURATED_DEMO);
 import './CuratedForMe.css';
+// TikTok create logo (dark block, cyan/red edges, white plus) in front of full-width Start creating buttons
+// (Yanice 2026-11-28: every Start creating CTA carries it except the small one on the Home card).
+export const CreateLogo = () => (
+  <span className="cfm-plus" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></span>
+);
 import { CARD_ARTS, currentArt, artKind } from './cardArt.js';
 
 const EASE_OUT = [0.23, 1, 0.32, 1];
@@ -214,7 +219,7 @@ export function CuratedForMe({ place = 'home', insight = CURATED, onCreate, onMo
                         exit={{ height: 0, opacity: 0, transition: { height: { duration: reduce ? 0 : 0.2, ease: EASE_OUT }, opacity: { duration: 0.12 } } }}>
                         <div className="cfm-exp-in">
                           <Why rows={r.rows} />
-                          <button type="button" className="cfm-cta-full cfm-press" data-act="curated-create" onClick={() => create(r)}>Start creating</button>
+                          <button type="button" className="cfm-cta-full cfm-press" data-act="curated-create" onClick={() => create(r)}><CreateLogo />Start creating</button>
                         </div>
                       </motion.div>
                     )}

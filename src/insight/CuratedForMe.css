@@ -85,3 +85,7 @@
 .cfm-item > .cfm-row { background: transparent; border-radius: 0; overflow: visible; }
 .cfm-exp-body { overflow: hidden; }
 .cfm-exp-in { padding: 12px; display: flex; flex-direction: column; gap: 12px; }
+
+/* Create logo in front of full-width Start creating (Create rows, Topic Analysis) */
+.cfm-cta-full { gap: 8px; }
+.cfm-plus { flex: none; width: 22px; height: 15px; border-radius: 4px; background: #161823; display: grid; place-items: center; box-shadow: -2px 0 0 #25f4ee, 2px 0 0 #fe2c55; }

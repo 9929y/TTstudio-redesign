@@ -12,6 +12,7 @@ import { rng, INSPIRATION, POSTS } from '../data/seed.js';
 import { fmt, fmtMoney, overviewKpis, listTime } from '../data/agg.js';
 import { ModuleC } from '../insight/ModuleC.jsx';
 import '../insight/CuratedForMe.css';
+import { CreateLogo } from '../insight/CuratedForMe.jsx';
 import { buildModuleC } from '../insight/build.js';
 
 const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
@@ -178,7 +179,7 @@ export function TopicSearchScreen({ params = {} }) {
                   </div>
                 ))}
                 {/* 2026-11-28：与 Curated for you 的 Start creating 同款（.cfm-cta-full：白底 + 0.5px #dcdce0 描边，无图标）；同样打开媒体选择器 */}
-                <button type="button" className="cfm-cta-full cfm-press ai-post" data-act="ai-post-now" onClick={() => useApp.getState().openModal('picker', { mode: 'upload' })}>Start creating</button>
+                <button type="button" className="cfm-cta-full cfm-press ai-post" data-act="ai-post-now" onClick={() => useApp.getState().openModal('picker', { mode: 'upload' })}><CreateLogo />Start creating</button>
               </ModuleC>
               </div>
             )}
