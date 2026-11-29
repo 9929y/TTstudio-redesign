@@ -4,7 +4,6 @@ A TikTok Studio redesign for iPhone, built as a working React 18 + Vite prototyp
 (TikTok Studio iPhone 改版的可交互原型)
 
 - **Live prototype:** https://9929y.github.io/TTstudio-redesign/
-- **Prompt design notes:** https://9929y.github.io/TTstudio-redesign/prompt-design/
 
 ## Design thinking
 
